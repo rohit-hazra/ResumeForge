@@ -14,11 +14,11 @@
 @theme {
   --font-sans: 'DM Sans Variable', Arial, sans-serif;
   --font-editorial: 'DM Serif Display', Georgia, serif;
-  --color-ink: #152238;
-  --color-brand: #315f9e;
-  --color-paper: #faf9f6;
-  --color-muted: #687487;
-  --color-line: #e4e3de;
+  --color-ink: #172b45;
+  --color-brand: #0f4c5c;
+  --color-paper: #f8f6f1;
+  --color-muted: #64748b;
+  --color-line: #ddd8ce;
 }
 
 @layer base {

@@ -5,14 +5,14 @@ export function DynamicSectionEditor({ section, items, onChange }) {
   return (
     <>
       {items.map((item, index) => (
-        <div className="entry-card mb-3 border border-[#e1e6e1] bg-[#fffefa] p-4" key={`${section.id}-${index}`}>
+        <div className="entry-card mb-4 border border-[#e1e6e1] bg-[#fffefa] p-4" key={`${section.id}-${index}`}>
           <div className="entry-title mb-4 flex items-center justify-between gap-3">
-            <b className="text-xs font-semibold text-[#364e5a]">
-              {item.role ||
-                item.degree ||
-                item.name ||
-                `${section.label} ${index + 1}`}
-            </b>
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="entry-index">{String(index + 1).padStart(2, '0')}</span>
+              <b className="truncate text-xs font-semibold text-[#364e5a]">
+                {item.role || item.degree || item.name || `${section.label} ${index + 1}`}
+              </b>
+            </div>
             <button
               className="grid h-8 w-8 place-items-center text-[#929c9e] transition hover:bg-[#f5ece9] hover:text-[#9a6258]"
               aria-label={`Remove ${section.label} entry`}
@@ -83,7 +83,7 @@ export function CustomSectionEditor({ section, customSections, onChange }) {
       )
     );
   return (
-    <>
+    <section className="editor-content-card custom-section-card">
       <FormField
         label="Section title"
         value={section.title}
@@ -103,7 +103,7 @@ export function CustomSectionEditor({ section, customSections, onChange }) {
           Each line appears as a separate bullet in your resume.
         </small>
       </div>
-    </>
+    </section>
   );
 }
 

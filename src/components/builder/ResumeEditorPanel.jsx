@@ -61,7 +61,7 @@ return <section
             {active === "PERSONAL" && <PersonalInformationForm />}
             {active === "SUMMARY" && (
               <>
-                <div className="field full flex flex-col gap-2">
+                <div className="editor-content-card field full flex flex-col gap-2">
                   <label className="text-xs font-semibold text-[#566774]" htmlFor="summary">Professional summary</label>
                   <textarea
                     id="summary"
@@ -107,7 +107,7 @@ return <section
               />
             )}
             {active === "SKILLS" && (
-              <div className="field full flex flex-col gap-2">
+              <div className="editor-content-card field full flex flex-col gap-2">
                 <label className="text-xs font-semibold text-[#566774]" htmlFor="skills">Skills</label>
                 <textarea
                   id="skills"
@@ -131,7 +131,7 @@ return <section
               </div>
             )}
             {active === "INTERESTS" && (
-              <div className="field full flex flex-col gap-2">
+              <div className="editor-content-card field full flex flex-col gap-2">
                 <label className="text-xs font-semibold text-[#566774]" htmlFor="interests">Interests</label>
                 <textarea
                   id="interests"

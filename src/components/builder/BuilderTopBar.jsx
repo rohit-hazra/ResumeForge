@@ -1,14 +1,42 @@
+import { useEffect, useRef, useState } from 'react';
 import { useResumeBuilder } from '../../hooks/useResumeBuilder.js';
 import Icon from '../ui/Icon.jsx';
 import { resolveFontFamily } from '../../utils/fontFamilies.js';
+import { templates } from '../../data/resume.js';
 export default function BuilderTopBar() {
-  const { setMode, resume, update, saved, tab, setTab, downloadPdf, isExporting } = useResumeBuilder();
+  const { setMode, resume, update, saved, downloadPdf, isExporting, templatePickerOpen, setTemplatePickerOpen } = useResumeBuilder();
+  const [templateMenuOpen, setTemplateMenuOpen] = useState(false);
+  const [customizeMenuOpen, setCustomizeMenuOpen] = useState(false);
+  const templateMenuRef = useRef(null);
+  const customizeMenuRef = useRef(null);
+
+  useEffect(() => {
+    const closeMenus = (event) => {
+      if (templateMenuRef.current?.contains(event.target) || customizeMenuRef.current?.contains(event.target)) return;
+      setTemplateMenuOpen(false);
+      setCustomizeMenuOpen(false);
+      setTemplatePickerOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setTemplateMenuOpen(false);
+        setCustomizeMenuOpen(false);
+        setTemplatePickerOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', closeMenus);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeMenus);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [setTemplatePickerOpen]);
   return <header className="builder-top sticky top-0 z-20 flex h-[68px] shrink-0 items-center gap-4 border-b border-[#e1e5e2] bg-[#fbfaf7] px-4 text-[#263a49] shadow-[0_2px_8px_-8px_rgba(23,39,48,.4)] sm:gap-6 sm:px-6">
-    <button className="flex shrink-0 items-center gap-2 text-sm font-bold tracking-[-.03em] text-[#1b2b3c]" onClick={() => setMode("home")} aria-label="ResumeForge home">
+    <button className="builder-brand flex shrink-0 items-center gap-2 text-sm font-bold tracking-[-.03em] text-[#1b2b3c]" onClick={() => setMode("home")} aria-label="ResumeForge home">
       <span className="grid h-7 w-7 place-items-center bg-[#254c60] font-editorial text-base font-normal text-white">R</span>
       <span className="max-[560px]:hidden">ResumeForge</span>
     </button>
-    <div className="doc-name flex h-10 min-w-0 flex-col justify-center gap-0.5 border-l border-[#e1e5e2] pl-4 max-[560px]:hidden">
+    <div className="doc-name document-identity flex h-10 min-w-0 flex-col justify-center gap-0.5 border-l border-[#e1e5e2] pl-4 max-[560px]:hidden">
       <input
         className="w-32 truncate border-0 bg-transparent p-0 text-xs font-semibold text-[#314753] outline-none placeholder:text-[#9aa4a5] sm:w-44"
         aria-label="Resume name"
@@ -22,13 +50,51 @@ export default function BuilderTopBar() {
       </span>
     </div>
     <div className="top-actions flex min-w-0 items-center gap-1.5 sm:gap-3">
-      <button
-        className="quiet-button inline-flex items-center gap-2 px-2 py-2 text-xs font-medium text-[#60707c] transition hover:bg-[#edf0ed] hover:text-[#254c60]"
-        onClick={() => setMode("templates")}
+      <details
+        ref={templateMenuRef}
+        className="template-picker relative"
+        open={templateMenuOpen || templatePickerOpen}
+        onToggle={(event) => {
+          const isOpen = event.currentTarget.open;
+          setTemplateMenuOpen(isOpen);
+          setTemplatePickerOpen(false);
+          if (isOpen) setCustomizeMenuOpen(false);
+        }}
       >
-        <Icon name="grid" /> <span className="max-[560px]:hidden">Template</span>
-      </button>
-      <details className="type-settings relative">
+        <summary aria-label="Change template" title="Change template">
+          <Icon name="grid" size={15} /> <span className="max-[560px]:hidden">Template</span><Icon name="chev" size={13} />
+        </summary>
+        <div className="template-picker-menu" role="menu" aria-label="Resume templates">
+          <p>Choose a layout</p>
+          {templates.map(([name, description]) => (
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked={resume.template === name}
+              className={resume.template === name ? 'is-selected' : ''}
+              key={name}
+              onClick={() => {
+                update('template', name);
+                setTemplateMenuOpen(false);
+                setTemplatePickerOpen(false);
+              }}
+            >
+              <span><b>{name}</b><small>{description}</small></span>
+              {resume.template === name && <Icon name="check" size={16} />}
+            </button>
+          ))}
+        </div>
+      </details>
+      <details
+        ref={customizeMenuRef}
+        className="type-settings relative"
+        open={customizeMenuOpen}
+        onToggle={(event) => {
+          const isOpen = event.currentTarget.open;
+          setCustomizeMenuOpen(isOpen);
+          if (isOpen) setTemplateMenuOpen(false);
+        }}
+      >
         <summary aria-label="Customize resume layout and typography" title="Customize resume">
           <b>Aa</b><span>Customize</span>
         </summary>
@@ -143,15 +209,11 @@ export default function BuilderTopBar() {
         </div>
       </details>
       <button
-        className="quiet-button inline-flex items-center gap-2 px-2 py-2 text-xs font-medium text-[#60707c] transition hover:bg-[#edf0ed] hover:text-[#254c60] max-[560px]:hidden"
-        onClick={() => setTab(tab === "edit" ? "preview" : "edit")}
-      >
-        <Icon name="eye" /> Preview
-      </button>
-      <button
         className="button primary small inline-flex min-h-9 items-center gap-2 bg-[#254c60] px-3 text-xs font-semibold text-white transition hover:bg-[#193b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-[560px]:px-2"
         onClick={downloadPdf}
         disabled={isExporting}
+        aria-label={isExporting ? 'Preparing PDF' : 'Download PDF'}
+        title={isExporting ? 'Preparing PDF' : 'Download PDF'}
       >
         <Icon name="download" /> {isExporting ? 'Preparing PDF…' : 'Download PDF'}
       </button>

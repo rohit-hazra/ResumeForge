@@ -6,7 +6,7 @@ const { tab, orderedSections, active, setActive, setTab, moveSection, removeSect
 return <aside
             className={`editor-nav relative flex flex-col border-r border-[#e3e7e3] bg-[#f4f5f1] px-3 py-5 max-[760px]:max-h-[137px] max-[760px]:overflow-auto max-[760px]:border-b max-[760px]:border-r-0 max-[760px]:px-2 max-[760px]:py-2 ${tab === "preview" ? "mobile-hide" : ""}`}
           >
-            <div className="nav-label mb-3 px-2 text-[10px] font-bold tracking-[.16em] text-[#88949a] max-[760px]:hidden">YOUR RESUME</div>
+            <div className="nav-label mb-3 flex items-center gap-2 px-2 text-[10px] font-bold tracking-[.16em] text-[#88949a] max-[760px]:hidden"><span><Icon name="file" size={13} /></span>YOUR RESUME</div>
             {orderedSections.map((section, i) => (
               <div
                 key={section.id}
@@ -25,7 +25,7 @@ return <aside
                   <span className="section-num w-5 text-[10px] tabular-nums text-[#99a2a4]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  {section.label}
+                  <span className="truncate">{section.label}</span>
                   {active === section.id && <span className="nav-dot ml-auto mr-1 h-1.5 w-1.5 rounded-full bg-[#ad6d52]" />}
                 </button>
                 <span className="reorder-controls gap-0.5 pr-1 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 max-[760px]:opacity-100">

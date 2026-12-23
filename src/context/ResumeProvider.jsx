@@ -77,6 +77,7 @@ export function ResumeProvider({ children }) {
   const [tab, setTab] = useState('edit')
   const [toast, setToast] = useState('')
   const [showAddSection, setShowAddSection] = useState(false)
+  const [templatePickerOpen, setTemplatePickerOpen] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
   const exportInProgress = useRef(false)
 
@@ -246,7 +247,7 @@ export function ResumeProvider({ children }) {
 
   const value = {
     mode, setMode, resume, setResume, active, setActive, saved, tab, setTab,
-    toast, showAddSection, setShowAddSection, update,
+    toast, showAddSection, setShowAddSection, templatePickerOpen, setTemplatePickerOpen, update,
     allSections, orderedSections, moveSection, removeSection, addSection, notify, start, downloadPdf, isExporting,
   }
 

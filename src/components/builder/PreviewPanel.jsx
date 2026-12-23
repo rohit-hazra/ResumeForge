@@ -4,7 +4,7 @@ import Icon from '../ui/Icon.jsx';
 import A4ResumePreview from '../resume/A4ResumePreview.jsx';
 
 export default function PreviewPanel() {
-  const { tab, downloadPdf, isExporting, resume, setMode } = useResumeBuilder();
+  const { tab, resume } = useResumeBuilder();
   const stageRef = useRef(null);
   const [zoom, setZoom] = useState(0.5);
   const [pageCount, setPageCount] = useState(1);
@@ -27,21 +27,16 @@ export default function PreviewPanel() {
   }, []);
 
   return (
-    <section
-      className={`preview-panel flex min-h-0 flex-1 flex-col bg-[#e9ece8] max-[760px]:h-[calc(100dvh-113px)] ${tab === 'edit' ? 'mobile-hide' : ''}`}
-    >
-      <div className="preview-toolbar flex h-12 shrink-0 items-center justify-between border-b border-[#dce1dd] bg-[#f8f8f5] px-4 sm:px-6">
-        <div>
-          <strong className="text-xs font-semibold text-[#334a59]">Live preview</strong>
-          <span className="live-indicator ml-3 text-[10px] text-[#7b898d]">
-            <i /> Up to date
-          </span>
+    <section className={`preview-panel flex min-h-0 flex-1 flex-col bg-[#e9ece8] max-[760px]:h-[calc(100dvh-113px)] ${tab === 'edit' ? 'mobile-hide' : ''}`}>
+      <div className="preview-toolbar flex h-14 shrink-0 items-center justify-between border-b border-[#dce1dd] bg-[#f8f8f5] px-4 sm:px-6">
+        <div className="preview-title flex items-center gap-3">
+          <span className="preview-title-icon"><Icon name="eye" size={16} /></span>
+          <div>
+            <strong>Live preview</strong>
+            <span className="live-indicator"><i /> Updates as you edit</span>
+          </div>
         </div>
-        <div className="preview-actions">
-          <button className="grid h-8 w-8 place-items-center text-[#687781] transition hover:bg-[#edf0ed] hover:text-[#254c60] disabled:opacity-50" aria-label="Download PDF" title="Download PDF" onClick={downloadPdf} disabled={isExporting}>
-            <Icon name="download" />
-          </button>
-        </div>
+        <span className="preview-status">A4 document</span>
       </div>
       <div ref={stageRef} className="paper-stage flex min-h-0 flex-1 items-start justify-center overflow-auto p-5 sm:p-8">
         <div className="paper-scale" style={{ zoom }}>
@@ -52,13 +47,9 @@ export default function PreviewPanel() {
           />
         </div>
       </div>
-      <div className="preview-bottom flex min-h-11 shrink-0 items-center justify-between border-t border-[#dce1dd] bg-[#f8f8f5] px-4 text-[10px] text-[#819097] sm:px-6">
-        <span>
-          <Icon name="file" /> A4 · {pageCount} {pageCount === 1 ? 'page' : 'pages'}
-        </span>
-        <button className="inline-flex items-center gap-2 font-medium text-[#526a76] transition hover:text-[#ad6d52]" onClick={() => setMode('templates')}>
-          Change template <Icon name="arrow" />
-        </button>
+      <div className="preview-bottom flex min-h-12 shrink-0 items-center justify-between border-t border-[#dce1dd] bg-[#f8f8f5] px-4 text-[10px] text-[#819097] sm:px-6">
+        <span className="preview-page-count"><Icon name="file" size={14} /> A4 · {pageCount} {pageCount === 1 ? 'page' : 'pages'}</span>
+        <span className="preview-hint">Your edits are saved automatically</span>
       </div>
     </section>
   );

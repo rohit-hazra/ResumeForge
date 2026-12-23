@@ -35,6 +35,76 @@ export const initialResume = {
   interests: "",
 };
 
+// Used only for marketing and template thumbnails. Keep this separate from the
+// saved resume so those views never render a person's private draft content.
+export const templatePreviewResume = {
+  title: 'Sample Resume',
+  template: 'Centered Classic',
+  customization: {
+    font: 'DM Sans Variable',
+    fontSize: 10,
+    headingColor: '#30343b',
+    sectionSpacing: 20,
+    pageMargin: 76,
+  },
+  personal: {
+    name: 'YOUR NAME',
+    role: 'Professional Title',
+    email: 'email@example.com',
+    phone: '(000) 000-0000',
+    location: 'City, Country',
+    linkedin: 'linkedin.com/in/username',
+    github: '',
+    website: 'portfolio.example',
+    photo: '',
+    includePhoto: false,
+  },
+  summary: 'A concise professional summary that highlights your strongest skills and experience.',
+  experience: [
+    {
+      role: 'Job Title',
+      company: 'Company Name',
+      location: 'City, Country',
+      dates: '2022 — Present',
+      description: 'Add a measurable achievement or responsibility here.\nShow the impact of your work with a clear result.',
+    },
+    {
+      role: 'Previous Job Title',
+      company: 'Previous Company',
+      location: 'City, Country',
+      dates: '2020 — 2022',
+      description: 'Include another relevant accomplishment or contribution.',
+    },
+  ],
+  education: [
+    {
+      degree: 'Degree or Qualification',
+      school: 'University or School',
+      location: 'City, Country',
+      dates: '2016 — 2020',
+      detail: '',
+    },
+  ],
+  projects: [
+    {
+      name: 'Featured Project',
+      technologies: 'Relevant tools and skills',
+      detail: 'Briefly describe a project that demonstrates your experience.',
+    },
+  ],
+  internships: [],
+  certifications: [],
+  achievements: [],
+  languages: [],
+  publications: [],
+  volunteering: [],
+  awards: [],
+  skills: 'Skill one, Skill two, Skill three, Skill four',
+  interests: '',
+  sectionOrder: ['PERSONAL', 'SUMMARY', 'EXPERIENCE', 'EDUCATION', 'PROJECTS', 'SKILLS'],
+  customSections: [],
+};
+
 export const sectionDefinitions = [
   { id: "PERSONAL", label: "Personal information", kind: "personal" },
   { id: "SUMMARY", label: "Professional summary", kind: "summary" },
