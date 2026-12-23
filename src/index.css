@@ -24,7 +24,7 @@
 @layer base {
   * { @apply box-border; }
   html { @apply scroll-smooth; }
-  body { @apply m-0 min-w-[360px] bg-paper font-sans text-ink antialiased; }
+  body { @apply m-0 min-w-[320px] bg-paper font-sans text-ink antialiased; }
   button, input, textarea { font: inherit; }
   button { @apply cursor-pointer; }
   button:focus-visible, input:focus-visible, textarea:focus-visible { @apply outline-2 outline-offset-2 outline-brand; }

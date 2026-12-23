@@ -10,20 +10,34 @@ const templateAliases = {
   developer: 'compact-pro',
 };
 
-function ResumeDocument({ resume, templateClass }) {
+function ResumeDocument({ resume, templateClass, pageSections, showHeader = true, pageIndex = 0, measureRef }) {
   const personal = resume.personal || {};
   const template = resolveTemplate(templateClass || resume.template);
-  const customization = { font: 'DM Sans Variable', fontSize: 10, ...resume.customization };
+  const customization = {
+    font: 'DM Sans Variable',
+    fontSize: 10,
+    sectionSpacing: 20,
+    pageMargin: 76,
+    ...resume.customization,
+  };
   const typography = createTypographyVariables(customization.fontSize);
   const sections = getOrderedSections(resume);
 
   return (
     <article
+      ref={measureRef}
       className={`resume-page resume-${template}`}
-      style={{ fontFamily: resolveFontFamily(customization.font), ...typography }}
+      style={{
+        fontFamily: resolveFontFamily(customization.font),
+        '--resume-heading-color': customization.headingColor || '#30343b',
+        '--resume-section-spacing': `${customization.sectionSpacing}px`,
+        '--resume-page-margin-x': `${customization.pageMargin}px`,
+        '--resume-page-margin-y': `${Math.round(customization.pageMargin * 0.9)}px`,
+        ...typography,
+      }}
     >
-      <ResumeHeader personal={personal} template={template} />
-      <ResumeLayout sections={sections} resume={resume} template={template} />
+      {showHeader && <ResumeHeader personal={personal} template={template} />}
+      <ResumeLayout sections={sections} pageSections={pageSections} resume={resume} template={template} pageIndex={pageIndex} />
     </article>
   );
 }
@@ -99,7 +113,7 @@ function ResumeContact({ personal }) {
   );
 }
 
-function ResumeLayout({ sections, resume, template }) {
+function ResumeLayout({ sections, pageSections, resume, template, pageIndex }) {
   const layouts = {
     'centered-classic': CenteredClassicLayout,
     'ats-standard': AtsStandardLayout,
@@ -110,28 +124,28 @@ function ResumeLayout({ sections, resume, template }) {
     'compact-pro': CompactProLayout,
   };
   const Layout = layouts[template] || CenteredClassicLayout;
-  return <Layout sections={sections} resume={resume} />;
+  return <Layout sections={sections} pageSections={pageSections} resume={resume} pageIndex={pageIndex} />;
 }
 
-function CenteredClassicLayout({ sections, resume }) {
-  return <ResumeSectionList sections={sections} resume={resume} />;
+function CenteredClassicLayout({ sections, pageSections, resume }) {
+  return <ResumeSectionList sections={pageSections?.main || sections} resume={resume} />;
 }
 
-function AtsStandardLayout({ sections, resume }) {
-  return <ResumeSectionList sections={sections} resume={resume} />;
+function AtsStandardLayout({ sections, pageSections, resume }) {
+  return <ResumeSectionList sections={pageSections?.main || sections} resume={resume} />;
 }
 
-function MinimalLayout({ sections, resume }) {
-  return <ResumeSectionList sections={sections} resume={resume} />;
+function MinimalLayout({ sections, pageSections, resume }) {
+  return <ResumeSectionList sections={pageSections?.main || sections} resume={resume} />;
 }
 
-function ModernAccentLayout({ sections, resume }) {
-  return <ResumeSectionList sections={sections} resume={resume} />;
+function ModernAccentLayout({ sections, pageSections, resume }) {
+  return <ResumeSectionList sections={pageSections?.main || sections} resume={resume} />;
 }
 
-function ModernSplitLayout({ sections, resume }) {
-  const sideSections = takeSections(sections, ['SUMMARY', 'SKILLS', 'LANGUAGES']);
-  const mainSections = sections.filter((section) => !sideSections.includes(section));
+function ModernSplitLayout({ sections, pageSections, resume }) {
+  const sideSections = pageSections?.side || takeSections(sections, ['SUMMARY', 'SKILLS', 'LANGUAGES']);
+  const mainSections = pageSections?.main || sections.filter((section) => !takeSections(sections, ['SUMMARY', 'SKILLS', 'LANGUAGES']).includes(section));
   return (
     <div className="resume-columns resume-columns-modern-split">
       <aside className="resume-column resume-side-column">
@@ -144,14 +158,16 @@ function ModernSplitLayout({ sections, resume }) {
   );
 }
 
-function SidebarProLayout({ sections, resume }) {
-  const sideSections = takeSections(sections, ['SKILLS', 'LANGUAGES', 'INTERESTS']);
-  const mainSections = sections.filter((section) => !sideSections.includes(section));
+function SidebarProLayout({ sections, pageSections, resume, pageIndex }) {
+  const sideSections = pageSections?.side || takeSections(sections, ['SKILLS', 'LANGUAGES', 'INTERESTS']);
+  const mainSections = pageSections?.main || sections.filter((section) => !takeSections(sections, ['SKILLS', 'LANGUAGES', 'INTERESTS']).includes(section));
   return (
     <div className="resume-columns resume-columns-sidebar-pro">
       <aside className="resume-column resume-side-column">
-        <h3 className="resume-contact-heading">CONTACT</h3>
-        <ResumeContact personal={resume.personal || {}} />
+        {pageIndex === 0 && <>
+          <h3 className="resume-contact-heading">CONTACT</h3>
+          <ResumeContact personal={resume.personal || {}} />
+        </>}
         <ResumeSectionList sections={sideSections} resume={resume} />
       </aside>
       <div className="resume-column resume-main-column">
@@ -161,16 +177,12 @@ function SidebarProLayout({ sections, resume }) {
   );
 }
 
-function CompactProLayout({ sections, resume }) {
-  const leftSections = takeSections(sections, ['EXPERIENCE', 'INTERNSHIPS', 'PROJECTS']);
-  const rightSections = sections.filter((section) => !leftSections.includes(section));
+function CompactProLayout({ sections, pageSections, resume }) {
+  const leftSections = pageSections?.main || takeSections(sections, ['EXPERIENCE', 'INTERNSHIPS', 'PROJECTS']);
+  const rightSections = pageSections?.side || sections.filter((section) => !takeSections(sections, ['EXPERIENCE', 'INTERNSHIPS', 'PROJECTS']).includes(section));
   return (
     <>
-      <ResumeSectionList
-        sections={takeSections(sections, ['SUMMARY'])}
-        resume={resume}
-        className="resume-compact-summary"
-      />
+      <ResumeSectionList sections={pageSections?.full || takeSections(sections, ['SUMMARY'])} resume={resume} className="resume-compact-summary" />
       <div className="resume-columns resume-columns-compact-pro">
         <div className="resume-column resume-main-column">
           <ResumeSectionList sections={leftSections} resume={resume} />
@@ -190,9 +202,11 @@ function takeSections(sections, ids) {
 function ResumeSectionList({ sections, resume, className = '' }) {
   return (
     <div className={className}>
-      {sections.filter((section) => hasSectionContent(section, resume)).map((section) => (
-        <ResumeSection key={section.id} section={section} resume={resume} />
-      ))}
+      {sections.map((item) => {
+        const section = item.section || item;
+        if (!hasSectionContent(section, resume)) return null;
+        return <ResumeSection key={`${section.id}-${item.entryIndexes?.join('-') || 'all'}`} section={section} resume={resume} entryIndexes={item.entryIndexes} />;
+      })}
     </div>
   );
 }
@@ -215,13 +229,13 @@ function hasSectionContent(section, resume) {
   );
 }
 
-function ResumeSection({ section, resume }) {
+function ResumeSection({ section, resume, entryIndexes }) {
   return (
-    <section className={`resume-section resume-section-${section.id.toLowerCase()}`}>
+    <section className={`resume-section resume-section-${section.id.toLowerCase()}`} data-section-id={section.id}>
       <h3>{section.label}</h3>
       {section.kind === 'summary' && resume.summary && <p>{resume.summary}</p>}
       {section.dataKey && (
-        <ResumeEntries section={section} items={resume[section.dataKey] || []} />
+        <ResumeEntries section={section} items={resume[section.dataKey] || []} entryIndexes={entryIndexes} />
       )}
       {section.kind === 'skills' && resume.skills && <p>{resume.skills}</p>}
       {section.kind === 'interests' && resume.interests && <p>{resume.interests}</p>}
@@ -229,22 +243,24 @@ function ResumeSection({ section, resume }) {
         <ResumeEntries
           section={section}
           items={resume.customSections?.find((item) => item.id === section.id)?.items || []}
+          entryIndexes={entryIndexes}
         />
       )}
     </section>
   );
 }
 
-function ResumeEntries({ section, items }) {
+function ResumeEntries({ section, items, entryIndexes }) {
+  const visibleItems = entryIndexes ? entryIndexes.map((index) => items[index]).filter((item) => item !== undefined) : items;
   if (section.kind === 'customItem') {
     return (
       <ul className="custom-resume-items">
-        {items.filter(Boolean).map((item, index) => <li key={`${section.id}-${index}`}>{item}</li>)}
+        {visibleItems.filter(Boolean).map((item, index) => <li key={`${section.id}-${index}`}>{item}</li>)}
       </ul>
     );
   }
 
-  return items.map((item, index) => (
+  return visibleItems.map((item, index) => (
     <div className="resume-item" key={`${section.id}-${index}`}>
       <div className="resume-item-top">
         <b>{item.role || item.degree || item.name || item.title || section.label}</b>
@@ -272,33 +288,22 @@ function ResumeEntries({ section, items }) {
 }
 
 function createTypographyVariables(fontSize) {
-  const scale = fontSize / 10;
-  const px = (size) => `${size * scale}px`;
-  const pt = (size) => `${size * fontSize}pt`;
-
   return {
-    '--resume-main-size': px(7),
-    '--resume-heading-size': px(19),
-    '--resume-role-size': px(9),
-    '--resume-contact-size': px(6.4),
-    '--resume-section-size': px(7.5),
-    '--resume-entry-size': px(7.5),
-    '--resume-meta-size': px(6),
-    '--resume-subline-size': px(6.3),
-    '--resume-paper-main-size': px(8),
-    '--resume-paper-heading-size': px(22),
-    '--resume-paper-role-size': px(10),
-    '--resume-paper-contact-size': px(7.2),
-    '--resume-paper-section-size': px(8),
-    '--resume-paper-entry-size': px(8),
-    '--resume-paper-meta-size': px(7),
-    '--resume-print-main-size': pt(1),
-    '--resume-print-heading-size': pt(2.2),
-    '--resume-print-role-size': pt(1.1),
-    '--resume-print-contact-size': pt(0.8),
-    '--resume-print-section-size': pt(0.9),
-    '--resume-print-entry-size': pt(0.9),
-    '--resume-print-meta-size': pt(0.8),
+    '--resume-main-size': `${fontSize}pt`,
+    '--resume-heading-size': `${fontSize * 2.2}pt`,
+    '--resume-role-size': `${fontSize * 1.1}pt`,
+    '--resume-contact-size': `${fontSize * 0.8}pt`,
+    '--resume-section-size': `${fontSize * 0.9}pt`,
+    '--resume-entry-size': `${fontSize * 0.9}pt`,
+    '--resume-meta-size': `${fontSize * 0.8}pt`,
+    '--resume-subline-size': `${fontSize * 0.8}pt`,
+    '--resume-paper-main-size': `${fontSize}pt`,
+    '--resume-paper-heading-size': `${fontSize * 2.2}pt`,
+    '--resume-paper-role-size': `${fontSize * 1.1}pt`,
+    '--resume-paper-contact-size': `${fontSize * 0.8}pt`,
+    '--resume-paper-section-size': `${fontSize * 0.9}pt`,
+    '--resume-paper-entry-size': `${fontSize * 0.9}pt`,
+    '--resume-paper-meta-size': `${fontSize * 0.8}pt`,
   };
 }
 

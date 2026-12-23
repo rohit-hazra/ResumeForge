@@ -1,7 +1,13 @@
 export const initialResume = {
   title: "",
   template: "Centered Classic",
-  customization: { font: "DM Sans Variable", fontSize: 10 },
+  customization: {
+    font: "DM Sans Variable",
+    fontSize: 10,
+    headingColor: "#30343b",
+    sectionSpacing: 20,
+    pageMargin: 76,
+  },
   personal: {
     name: "",
     role: "",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { initialResume, defaultSectionOrder, sectionDefinitions } from '../data/resume.js'
 import { ResumeContext } from './ResumeContext.js'
 
@@ -77,6 +77,8 @@ export function ResumeProvider({ children }) {
   const [tab, setTab] = useState('edit')
   const [toast, setToast] = useState('')
   const [showAddSection, setShowAddSection] = useState(false)
+  const [isExporting, setIsExporting] = useState(false)
+  const exportInProgress = useRef(false)
 
   useEffect(() => {
     if (mode !== 'builder') return undefined
@@ -166,15 +168,86 @@ export function ResumeProvider({ children }) {
     setActive('PERSONAL')
     window.scrollTo(0, 0)
   }
-  const print = () => {
-    window.print()
-    notify('Your resume is ready to save as a PDF')
+  const downloadPdf = async () => {
+    if (exportInProgress.current) return
+    const sourcePages = Array.from(document.querySelectorAll('.paper-scale > .resume-page'))
+    if (!sourcePages.length) {
+      notify('Could not find the resume preview to export')
+      return
+    }
+
+    exportInProgress.current = true
+    setIsExporting(true)
+    notify('Preparing your PDF…')
+    const exportRoot = document.createElement('div')
+    exportRoot.className = 'paper-scale pdf-capture-root'
+    exportRoot.style.zoom = '1'
+    const documentCopies = sourcePages.map((page) => page.cloneNode(true))
+    documentCopies.forEach((page) => exportRoot.appendChild(page))
+    document.body.appendChild(exportRoot)
+
+    const cleanFilename = (value) => Array.from(value)
+      .filter((character) => {
+        const code = character.charCodeAt(0)
+        return code >= 32 && !'<>:"/\\|?*'.includes(character)
+      })
+      .join('')
+      .trim()
+      .replace(/[. ]+$/g, '')
+      .replace(/\s+/g, '_')
+
+    const title = cleanFilename(String(resume.title || '').trim())
+    const fullName = cleanFilename(String(resume.personal?.name || '').trim())
+    const filename = title
+      ? `${title}.pdf`
+      : fullName
+        ? `${fullName}_Resume.pdf`
+        : 'Resume.pdf'
+
+    try {
+      await document.fonts?.ready
+      await Promise.all(Array.from(exportRoot.querySelectorAll('img')).map((image) => {
+        if (image.complete) return Promise.resolve()
+        return new Promise((resolve) => {
+          image.onload = resolve
+          image.onerror = resolve
+        })
+      }))
+
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ])
+      const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true })
+      for (const [index, page] of documentCopies.entries()) {
+        if (index > 0) pdf.addPage('a4', 'portrait')
+        const canvas = await html2canvas(page, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          windowWidth: 794,
+          windowHeight: 1123,
+          scrollX: 0,
+          scrollY: 0,
+        })
+        pdf.addImage(canvas, 'PNG', 0, 0, 210, 297, undefined, 'FAST')
+      }
+      pdf.save(filename)
+      notify('Your PDF has been downloaded')
+    } catch (error) {
+      console.error('PDF export failed', error)
+      notify('PDF download failed. Please try again.')
+    } finally {
+      exportRoot.remove()
+      exportInProgress.current = false
+      setIsExporting(false)
+    }
   }
 
   const value = {
     mode, setMode, resume, setResume, active, setActive, saved, tab, setTab,
     toast, showAddSection, setShowAddSection, update,
-    allSections, orderedSections, moveSection, removeSection, addSection, notify, start, print,
+    allSections, orderedSections, moveSection, removeSection, addSection, notify, start, downloadPdf, isExporting,
   }
 
   return <ResumeContext.Provider value={value}>{children}</ResumeContext.Provider>
