@@ -24,8 +24,8 @@ export default function HomePage() {
             <h1 className="font-editorial text-[clamp(3.2rem,7vw,6.1rem)] leading-[.94] tracking-[-.055em] text-[#1c3044]">Build a resume<br />worth <i className="font-normal text-[#ad6d52]">sending.</i></h1>
             <p className="mt-7 max-w-[450px] text-[16px] leading-8 text-[#687687]">Thoughtful templates, helpful writing tools, and a live preview. Everything you need to make your next move feel a little easier.</p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
-              <button className="premium-primary inline-flex min-h-14 items-center gap-4 bg-[#254c60] px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#193b4d]" onClick={start}>Create my resume <Icon name="arrow" /></button>
-              <button className="premium-link inline-flex min-h-12 items-center gap-3 px-1 text-sm font-semibold text-[#34546a] transition hover:text-[#ad6d52]" onClick={start}>Choose a template <Icon name="arrow" /></button>
+              <button className="premium-primary inline-flex min-h-14 items-center gap-4 bg-[#254c60] px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#193b4d]" onClick={start}>Create my resume <Icon name="resume" /></button>
+              <button className="premium-link inline-flex min-h-12 items-center gap-3 px-1 text-sm font-semibold text-[#34546a] transition hover:text-[#ad6d52]" onClick={start}>Choose a template <Icon name="template" /></button>
             </div>
             <div className="mt-7 flex items-center gap-2 text-xs text-[#758293]"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#e6eee8] text-[#55735e]"><Icon name="check" size={12} /></span>Free to start <span className="text-[#b5b9be]">·</span> No account needed</div>
           </div>
@@ -49,14 +49,14 @@ export default function HomePage() {
             <div className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#758293]">Seven ways to show up</div>
             <h2 className="mt-5 font-editorial text-4xl leading-tight tracking-[-.04em] text-[#1c3044] sm:text-[42px]">There&apos;s a layout<br />for <i className="font-normal text-[#ad6d52]">your kind of work.</i></h2>
             <p className="mt-4 max-w-[370px] text-sm leading-7 text-[#6f7c85]">Choose a layout directly from the builder whenever you are ready to make it yours.</p>
-            <button className="premium-primary mt-6 inline-flex items-center gap-4 bg-[#254c60] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193b4d]" onClick={start}>Choose a template <Icon name="arrow" /></button>
+            <button className="premium-primary mt-6 inline-flex items-center gap-4 bg-[#254c60] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#193b4d]" onClick={start}>Choose a template <Icon name="template" /></button>
           </div>
           <div className="template-name-list grid w-full max-w-[430px] gap-2 sm:grid-cols-2">
             {templates.map(([name]) => <button key={name} className="template-name-option flex items-center justify-between px-4 py-3 text-left text-xs font-semibold text-[#314657]" onClick={start}><span>{name}</span><Icon name="arrow" size={15} /></button>)}
           </div>
         </section>
 
-        <section className="flex flex-col gap-8 px-6 py-16 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-[10%] lg:py-20"><div><span className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#758293]">One good page can change a lot</span><h2 className="mt-4 font-editorial text-4xl leading-tight tracking-[-.04em] text-[#1c3044]">Your experience deserves<br />to be <i className="font-normal text-[#ad6d52]">seen.</i></h2></div><button className="premium-primary inline-flex min-h-14 items-center justify-center gap-4 self-start bg-[#254c60] px-6 text-sm font-semibold text-white transition hover:bg-[#193b4d] md:self-auto" onClick={start}>Start your resume <Icon name="arrow" /></button></section>
+        <section className="flex flex-col gap-8 px-6 py-16 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-[10%] lg:py-20"><div><span className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#758293]">One good page can change a lot</span><h2 className="mt-4 font-editorial text-4xl leading-tight tracking-[-.04em] text-[#1c3044]">Your experience deserves<br />to be <i className="font-normal text-[#ad6d52]">seen.</i></h2></div><button className="premium-primary inline-flex min-h-14 items-center justify-center gap-4 self-start bg-[#254c60] px-6 text-sm font-semibold text-white transition hover:bg-[#193b4d] md:self-auto" onClick={start}>Start your resume <Icon name="resume" /></button></section>
       </main>
       <footer className="flex flex-col gap-4 border-t border-[#e8e5dd] px-6 py-6 text-xs text-[#8b959d] sm:flex-row sm:items-center sm:justify-between sm:px-[7%]"><span className="flex items-center gap-2 font-semibold text-[#1b2b3c]"><span className="grid h-7 w-7 place-items-center bg-[#254c60] font-editorial text-base font-normal text-white">R</span>ResumeForge</span><span>Build a resume worth sending.</span><span>© 2026 ResumeForge</span></footer>
     </div>

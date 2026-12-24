@@ -4,55 +4,60 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  Briefcase,
-  Check,
+  BadgeCheck,
+  BriefcaseBusiness,
   ChevronDown,
+  TriangleAlert,
   CircleHelp,
+  CirclePlus,
+  SquareUserRound,
   Download,
-  Eye,
   FileText,
   Globe,
   GraduationCap,
-  LayoutGrid,
   Link,
   Mail,
   MapPin,
   Menu,
-  Pencil,
+  PanelsTopLeft,
   Phone,
   Printer,
-  Plus,
+  Rocket,
   Save,
-  Sparkles,
+  ScanEye,
+  UserRoundPen,
   Trash2,
   Type,
-  UserRound,
   WandSparkles,
   X,
 } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const icons = {
-  spark: Sparkles,
-  arrow: ArrowUpRight,
+  spark: WandSparkles,
+  resume: Rocket,
+  // arrow: ArrowUpRight,
   arrowUpRight: ArrowUpRight,
   arrowUp: ArrowUp,
   arrowDown: ArrowDown,
   arrowLeft: ArrowLeft,
   arrowRight: ArrowRight,
-  check: Check,
-  plus: Plus,
+  check: BadgeCheck,
+  plus: CirclePlus,
   file: FileText,
-  brief: Briefcase,
+  brief: BriefcaseBusiness,
   cap: GraduationCap,
-  grid: LayoutGrid,
-  user: UserRound,
-  eye: Eye,
+  grid: PanelsTopLeft,
+  template: PanelsTopLeft,
+  user: SquareUserRound,
+  eye: ScanEye,
   download: Download,
+  pdf: Download,
+  notice: TriangleAlert,
   chev: ChevronDown,
   menu: Menu,
   close: X,
-  edit: Pencil,
+  edit: UserRoundPen,
   save: Save,
   wand: WandSparkles,
   globe: Globe,
@@ -67,16 +72,16 @@ const icons = {
   type: Type,
 };
 
-export default function Icon({ name, size = 18, ...props }) {
+export default function Icon({ name, size = 18, className = '', ...props }) {
   const LucideIcon = icons[name] || CircleHelp;
 
   return (
     <LucideIcon
       aria-hidden="true"
-      className="icon"
+      className={`icon ${className}`.trim()}
       focusable="false"
       size={size}
-      strokeWidth={1.8}
+      strokeWidth={1.9}
       {...props}
     />
   );

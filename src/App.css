@@ -1082,6 +1082,12 @@
 }
 
 .builder-brand {
+  width: 218px;
+  min-width: 218px;
+  align-self: stretch;
+  justify-content: flex-start;
+  padding: 0 24px;
+  border-right: 1px solid #d7e3df;
   color: #18374b !important;
 }
 
@@ -1093,7 +1099,6 @@
 
 .document-identity {
   position: relative;
-  border-left-color: #d8e2df !important;
 }
 
 .document-identity::before {
@@ -1794,15 +1799,16 @@
 
 .profile-photo-card .tip {
   margin: 0 !important;
-  padding: 13px 17px !important;
+  padding: 11px 17px !important;
   border: 0 !important;
-  background: #edf5f2 !important;
-  color: #60747a !important;
+  border-top: 1px solid #f0dfb8 !important;
+  background: #fff8e9 !important;
+  color: #80602e !important;
   font-size: 11px !important;
 }
 
 .profile-photo-card .tip b {
-  color: #365d62 !important;
+  color: #6c4e1f !important;
 }
 
 .editor-heading {
@@ -2051,9 +2057,26 @@ button:disabled {
   }
 }
 
+@media (min-width: 761px) and (max-width: 1000px) {
+  .builder-brand {
+    width: 190px;
+    min-width: 190px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
 @media (max-width: 760px) {
   .builder-top {
     min-height: 62px !important;
+  }
+
+  .builder-brand {
+    width: auto;
+    min-width: 0;
+    align-self: center;
+    padding: 0;
+    border-right: 0;
   }
 
   .builder-top .doc-name {

@@ -31,12 +31,12 @@ export default function BuilderTopBar() {
       document.removeEventListener('keydown', closeOnEscape);
     };
   }, [setTemplatePickerOpen]);
-  return <header className="builder-top sticky top-0 z-20 flex h-[68px] shrink-0 items-center gap-4 border-b border-[#e1e5e2] bg-[#fbfaf7] px-4 text-[#263a49] shadow-[0_2px_8px_-8px_rgba(23,39,48,.4)] sm:gap-6 sm:px-6">
+  return <header className="builder-top sticky top-0 z-20 flex h-[68px] shrink-0 items-center gap-4 border-b border-[#e1e5e2] bg-[#fbfaf7] pb-0 pl-0 pr-4 pt-0 text-[#263a49] shadow-[0_2px_8px_-8px_rgba(23,39,48,.4)] sm:gap-6 sm:pl-0 sm:pr-6">
     <button className="builder-brand flex shrink-0 items-center gap-2 text-sm font-bold tracking-[-.03em] text-[#1b2b3c]" onClick={() => setMode("home")} aria-label="ResumeForge home">
       <span className="grid h-7 w-7 place-items-center bg-[#254c60] font-editorial text-base font-normal text-white">R</span>
       <span className="max-[560px]:hidden">ResumeForge</span>
     </button>
-    <div className="doc-name document-identity flex h-10 min-w-0 flex-col justify-center gap-0.5 border-l border-[#e1e5e2] pl-4 max-[560px]:hidden">
+    <div className="doc-name document-identity flex h-10 min-w-0 flex-col justify-center gap-0.5 pl-4 max-[560px]:hidden">
       <input
         className="w-32 truncate border-0 bg-transparent p-0 text-xs font-semibold text-[#314753] outline-none placeholder:text-[#9aa4a5] sm:w-44"
         aria-label="Resume name"
@@ -62,7 +62,7 @@ export default function BuilderTopBar() {
         }}
       >
         <summary aria-label="Change template" title="Change template">
-          <Icon name="grid" size={15} /> <span className="max-[560px]:hidden">Template</span><Icon name="chev" size={13} />
+          <Icon name="template" size={15} /> <span className="max-[560px]:hidden">Template</span><Icon name="chev" size={13} />
         </summary>
         <div className="template-picker-menu" role="menu" aria-label="Resume templates">
           <p>Choose a layout</p>
@@ -215,7 +215,7 @@ export default function BuilderTopBar() {
         aria-label={isExporting ? 'Preparing PDF' : 'Download PDF'}
         title={isExporting ? 'Preparing PDF' : 'Download PDF'}
       >
-        <Icon name="download" /> {isExporting ? 'Preparing PDF…' : 'Download PDF'}
+        <Icon name="pdf" /> {isExporting ? 'Preparing PDF…' : 'Download PDF'}
       </button>
     </div>
   </header>;

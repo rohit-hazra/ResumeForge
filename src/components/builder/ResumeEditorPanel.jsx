@@ -170,7 +170,7 @@ return <section
                   window.scrollTo(0, 0);
                 }}
               >
-                Continue <Icon name="arrow" />
+                Continue to next section
               </button>
             </div>
           </section>;

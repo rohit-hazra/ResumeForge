@@ -183,16 +183,9 @@ export default function PersonalInformationForm() {
                     <output>{resume.personal.photoPosition ?? 50}%</output>
                   </label>
                 )}
-                <div className="tip mt-5 flex items-start gap-3 border border-[#e4e9e3] bg-[#f0f3ed] p-3 text-xs leading-5 text-[#6c7d7d]">
-                  <span className="text-[#63816e]">
-                    <Icon name="spark" />
-                  </span>
-                  <p>
-                    <b className="font-semibold text-[#50666d]">A quick note on photos</b>
-                    <br />
-                    Photos are optional. Most ATS-friendly resumes work well
-                    without one.
-                  </p>
+                <div className="tip mt-5 flex items-center gap-2.5">
+                  <Icon name="notice" size={16} />
+                  <p><b>A quick note on photos:</b> Photos are optional. Most ATS-friendly resumes work well without one.</p>
                 </div>
                 </section>
               </>
