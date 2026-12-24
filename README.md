@@ -99,7 +99,7 @@ ResumeForge stores resume data in your browser's local storage. Your details are
 
 ## 👨‍💻 Developer
 
-Built with care by **Rohit Hazra**.
+Built with ❤️ by **Rohit Hazra**.
 
 - GitHub: [@rohit-hazra](https://github.com/rohit-hazra)
 - LinkedIn: [Rohit Hazra](https://www.linkedin.com/in/rohit-hazra-3b9615317/)
