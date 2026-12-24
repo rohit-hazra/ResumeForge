@@ -4,7 +4,7 @@ import { sectionDefinitions } from '../../data/resume.js';
 export default function SectionSidebar() {
 const { tab, orderedSections, active, setActive, setTab, moveSection, removeSection, showAddSection, setShowAddSection, resume, addSection } = useResumeBuilder();
 return <aside
-            className={`editor-nav relative flex flex-col border-r border-[#e3e7e3] bg-[#f4f5f1] px-3 py-5 max-[760px]:max-h-[137px] max-[760px]:overflow-auto max-[760px]:border-b max-[760px]:border-r-0 max-[760px]:px-2 max-[760px]:py-2 ${tab === "preview" ? "mobile-hide" : ""}`}
+            className={`editor-nav relative flex flex-col border-r border-[#e3e7e3] bg-[#f4f5f1] px-3 py-5 max-[760px]:overflow-auto max-[760px]:border-b max-[760px]:border-r-0 max-[760px]:px-2 max-[760px]:py-2 ${tab === "preview" ? "mobile-hide" : ""}`}
           >
             <div className="nav-label mb-3 flex items-center gap-2 px-2 text-[10px] font-bold tracking-[.16em] text-[#88949a] max-[760px]:hidden"><span><Icon name="file" size={13} /></span>YOUR RESUME</div>
             {orderedSections.map((section, i) => (
@@ -84,12 +84,5 @@ return <aside
                   ))}
               </div>
             )}
-            <div className="nav-bottom mt-auto flex items-center gap-2 border-t border-[#e1e5e1] px-1 pt-4 max-[760px]:hidden">
-              <span className="nav-avatar grid h-8 w-8 place-items-center rounded-full bg-[#dce6e3] text-xs font-semibold text-[#345565]">J</span>
-              <span className="min-w-0">
-                <b className="block text-xs font-semibold text-[#455762]">Guest workspace</b>
-                <small className="mt-1 block text-[10px] text-[#87929a]">Your resume stays on this device</small>
-              </span>
-            </div>
           </aside>;
 }

@@ -27,7 +27,7 @@ export default function PreviewPanel() {
   }, []);
 
   return (
-    <section className={`preview-panel flex min-h-0 flex-1 flex-col bg-[#e9ece8] max-[760px]:h-[calc(100dvh-113px)] ${tab === 'edit' ? 'mobile-hide' : ''}`}>
+    <section className={`preview-panel flex min-h-0 flex-1 flex-col bg-[#e9ece8] max-[760px]:h-[calc(100dvh-120px)] ${tab === 'edit' ? 'mobile-hide' : ''}`}>
       <div className="preview-toolbar flex h-14 shrink-0 items-center justify-between border-b border-[#dce1dd] bg-[#f8f8f5] px-4 sm:px-6">
         <div className="preview-title flex items-center gap-3">
           <span className="preview-title-icon"><Icon name="eye" size={16} /></span>

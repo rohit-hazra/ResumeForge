@@ -4,8 +4,10 @@ import { DynamicSectionEditor, CustomSectionEditor } from '../resume/EditorField
 import PersonalInformationForm from './PersonalInformationForm.jsx';
 export default function ResumeEditorPanel() {
 const { tab, orderedSections, active, setActive, resume, update, notify } = useResumeBuilder();
+const activeSectionIndex = orderedSections.findIndex((section) => section.id === active);
+const isLastSection = activeSectionIndex === orderedSections.length - 1;
 return <section
-            className={`editor-panel relative min-h-0 overflow-auto bg-[#fbfaf7] px-5 pb-6 pt-6 sm:px-7 max-[760px]:h-[calc(100dvh-113px)] max-[760px]:px-4 ${
+            className={`editor-panel relative min-h-0 overflow-auto bg-[#fbfaf7] px-5 pb-6 pt-6 sm:px-7 max-[760px]:h-[calc(100dvh-284px)] max-[760px]:px-4 ${
               tab === "preview" ? "mobile-hide" : ""
             }`}
           >
@@ -19,9 +21,9 @@ return <section
                   OF {String(orderedSections.length).padStart(2, "0")}
                 </div>
                 <h1 className="mt-2 font-editorial text-3xl tracking-[-.04em] text-[#243b4b]">{orderedSections.find((s) => s.id === active)?.label}</h1>
-                <p className="mt-2 text-xs leading-5 text-[#7b878c]">
+                {/* <p className="mt-2 text-xs leading-5 text-[#7b878c]">
                   Make it yours. Your changes appear in the preview as you type.
-                </p>
+                </p> */}
               </div>
               <div className="step-control flex gap-1">
                 <button
@@ -158,6 +160,8 @@ return <section
               <span>Changes save automatically</span>
               <button
                 className="button primary inline-flex items-center gap-3 bg-[#254c60] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#193b4d]"
+                disabled={isLastSection}
+                title={isLastSection ? 'You are on the last section' : 'Continue to next section'}
                 onClick={() => {
                   setActive(
                     orderedSections[
