@@ -1049,6 +1049,50 @@
   background: linear-gradient(135deg, #e8f0ef, #f3eee5) !important;
 }
 
+@media (min-width: 1024px) {
+  .landing-hero {
+    height: min(680px, calc(100svh - 72px));
+    min-height: 0 !important;
+    gap: clamp(32px, 4vw, 64px) !important;
+    padding-top: clamp(24px, 4vh, 42px) !important;
+    padding-bottom: clamp(24px, 4vh, 42px) !important;
+  }
+
+  .landing-hero-copy h1 {
+    font-size: clamp(3.75rem, 5.3vw, 5.35rem) !important;
+  }
+
+  .landing-hero-copy > div:first-child {
+    margin-bottom: 18px !important;
+  }
+
+  .landing-hero-copy > p {
+    margin-top: 20px !important;
+    line-height: 1.7 !important;
+  }
+
+  .landing-hero-copy > div:nth-of-type(2) {
+    margin-top: 24px !important;
+  }
+
+  .landing-hero-copy > div:last-child {
+    margin-top: 18px !important;
+  }
+
+  .landing-hero-preview {
+    height: clamp(320px, calc(100svh - 240px), 440px) !important;
+  }
+
+  .landing-hero-paper {
+    width: clamp(270px, 23vw, 315px) !important;
+    height: clamp(300px, calc(100svh - 250px), 405px) !important;
+  }
+
+  .landing-hero-insight {
+    bottom: 18px !important;
+  }
+}
+
 .builder-top {
   border-color: #dce2df !important;
   background: rgb(251 250 247 / 97%) !important;

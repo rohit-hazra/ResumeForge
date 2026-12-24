@@ -36,8 +36,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 const icons = {
   spark: WandSparkles,
   resume: Rocket,
-  // arrow: ArrowUpRight,
-  arrowUpRight: ArrowUpRight,
+  arrow: ArrowUpRight,
   arrowUp: ArrowUp,
   arrowDown: ArrowDown,
   arrowLeft: ArrowLeft,

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { initialResume, defaultSectionOrder, sectionDefinitions } from '../data/resume.js'
 import { ResumeContext } from './ResumeContext.js'
 
+const modeStorageKey = 'resumeforge-mode'
+
 function pinPersonalFirst(order) {
   return ['PERSONAL', ...order.filter((id) => id !== 'PERSONAL')]
 }
@@ -45,7 +47,13 @@ function removeStarterContent(resume) {
 }
 
 export function ResumeProvider({ children }) {
-  const [mode, setMode] = useState('home')
+  const [mode, setMode] = useState(() => {
+    try {
+      return localStorage.getItem(modeStorageKey) === 'builder' ? 'builder' : 'home'
+    } catch {
+      return 'home'
+    }
+  })
   const [resume, setResume] = useState(() => {
     try {
       const storageKey = 'resumeforge-resume'
@@ -80,6 +88,14 @@ export function ResumeProvider({ children }) {
   const [templatePickerOpen, setTemplatePickerOpen] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
   const exportInProgress = useRef(false)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(modeStorageKey, mode)
+    } catch {
+      // Keep navigation working when browser storage is unavailable.
+    }
+  }, [mode])
 
   useEffect(() => {
     if (mode !== 'builder') return undefined
